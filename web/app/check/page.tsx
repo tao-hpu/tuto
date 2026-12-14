@@ -54,7 +54,8 @@ export default async function CheckPage() {
             ) : (
               <div className="check-paused" role="status">
                 <p>
-                  The check service is paused. To run a check, email{" "}
+                  The check service runs on request and is currently paused.
+                  To request a check, email{" "}
                   <a href="mailto:hi@fim.ai">hi@fim.ai</a> or{" "}
                   <a href="mailto:tan1@my.hpu.edu">tan1@my.hpu.edu</a> with
                   the arXiv ID you want audited, and we will turn it back on.

@@ -2,9 +2,9 @@ import Link from "next/link";
 import { IconArrowRight, IconSearch } from "@/components/icons";
 
 const DRAWS = [
-  { label: "Audited run", value: "0.95%", width: "15.5%" },
-  { label: "Independent redraw 1", value: "5.66%", width: "92.5%" },
-  { label: "Independent redraw 2", value: "6.12%", width: "100%" },
+  { label: "Audited run", short: "Initial run", value: "0.95%", width: "15.5%" },
+  { label: "Independent redraw 1", short: "Redraw 1", value: "5.66%", width: "92.5%" },
+  { label: "Independent redraw 2", short: "Redraw 2", value: "6.12%", width: "100%" },
 ];
 
 export default function Home() {
@@ -22,68 +22,46 @@ export default function Home() {
               Does it <em>say that?</em>
             </h1>
             <p className="lede">
-              We checked every reference in 4,459 ACL 2026 papers, then sampled
-              claim citations and read the cited work. The second measurement
-              changed when we repeated it. That result belongs in the open, too.
+              We checked every reference in 4,459 ACL 2026 papers, then read
+              the sources behind sampled claim citations.
             </p>
             <div className="hero-actions">
               <Link href="/report" className="btn">
                 Explore the audit <IconArrowRight className="btn-icon" />
               </Link>
               <Link href="/check" className="text-link">
-                Check a paper <IconArrowRight className="btn-icon" />
+                Request a check <IconArrowRight className="btn-icon" />
               </Link>
             </div>
           </div>
-          <div
-            className="evidence-board"
-            aria-label="The two questions in a citation audit"
-          >
-            <div className="board-heading">
-              <span>Citation / verification</span>
-              <span>Two separate questions</span>
+          <section className="evidence-board" aria-label="Audit findings">
+            <div className="board-brief">
+              <h2>Reference existence</h2>
+              <p className="board-total">
+                2 <span>of 209,985 references</span>
+              </p>
+              <p>These references pointed to papers that do not exist.</p>
             </div>
-            <div className="board-body">
-              <div className="board-rail" aria-hidden="true">
-                <span />
-                <span />
-              </div>
-              <div className="board-step">
-                <span className="board-index">01</span>
-                <div>
-                  <h2>Does the source exist?</h2>
-                  <p>Match the reference to real scholarly work.</p>
-                </div>
-                <span className="board-result">Full corpus</span>
-              </div>
-              <div className="board-step">
-                <span className="board-index">02</span>
-                <div>
-                  <h2>Does it support the claim?</h2>
-                  <p>Read the paper and compare the cited text.</p>
-                </div>
-                <span className="board-result board-result-open">Sampled</span>
-              </div>
+            <div className="board-brief">
+              <h2>Support defects in sampled citations</h2>
+              <dl className="board-rates">
+                {DRAWS.map((draw) => (
+                  <div key={draw.label}>
+                    <dt>{draw.short}</dt>
+                    <dd>{draw.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p>Neither redraw reproduced the initial rate.</p>
             </div>
-            <div className="board-foot">
-              <span className="board-bracket" aria-hidden="true">
-                [ ]
-              </span>
-              <p>A real reference can still be attached to the wrong claim.</p>
-            </div>
-          </div>
+          </section>
         </section>
       </div>
 
       <section className="findings" aria-labelledby="findings-title">
         <div className="shell">
           <div className="section-heading">
-            <p className="section-label">What the audit found</p>
-            <h2 id="findings-title">
-              One answer held.
-              <br />
-              The other moved.
-            </h2>
+            <h2 id="findings-title">How the findings were measured</h2>
           </div>
           <div className="findings-grid">
             <div className="existence-finding">
@@ -91,14 +69,11 @@ export default function Home() {
                 <span>Reference existence</span>
                 <span>Full corpus · L1</span>
               </div>
-              <p className="existence-number">
-                2<span> / 209,985</span>
-              </p>
-              <h3>Confirmed nonexistent references</h3>
+              <h3>Manual verification of 12 leads</h3>
               <p>
-                After matching, triage and manual review, just two references
-                pointed to papers that do not exist. This full-corpus result is
-                unaffected by the support-check replication failure.
+                Nine leads were metadata errors on real works and one pointed to
+                a GitHub repository. The remaining two pointed to papers that
+                do not exist.
               </p>
               <div className="finding-caption">0.001% of all references</div>
             </div>
@@ -107,11 +82,10 @@ export default function Home() {
                 <span>Claim support</span>
                 <span>Sampled · L2</span>
               </div>
-              <h3>One run was not enough.</h3>
+              <h3>Three samples of 100 papers</h3>
               <p>
-                The confirmed support-defect rate changed across independent
-                samples of 100 papers. The first run&apos;s headline number does
-                not reproduce, so we publish all three.
+                In the audited run, 20 of 2,110 claim citations were confirmed
+                to have support defects after second-stage review.
               </p>
               <div
                 className="draws"
@@ -130,8 +104,8 @@ export default function Home() {
                 ))}
               </div>
               <p className="finding-note">
-                Citation-level rates after second-stage review. The two redraws
-                pool to 5.90%; the original audited run was 0.95%.
+                The two redraws pool to 5.90% [5.12%, 6.80%] across
+                3,033 claim citations.
               </p>
             </div>
           </div>
@@ -190,12 +164,12 @@ export default function Home() {
             <p className="section-label">Single-paper audit</p>
             <h2>Bring your own paper into focus.</h2>
             <p>
-              Enter an arXiv ID to examine its references and claim citations.
-              Results are leads for human review.
+              Use an arXiv ID to examine a paper’s references and claim citations.
+              If the service is paused, you can request a check.
             </p>
           </div>
           <Link href="/check" className="btn btn-light">
-            <IconSearch className="btn-icon" /> Check a paper{" "}
+            <IconSearch className="btn-icon" /> Request a check{" "}
             <IconArrowRight className="btn-icon" />
           </Link>
         </div>
