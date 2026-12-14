@@ -9,6 +9,12 @@ export function readReport(name: string): string {
 }
 
 export function Article({ markdown }: { markdown: string }) {
+  // The source opens with a report note followed by the central finding.
+  // Present the finding first on the web while retaining both blocks verbatim.
+  const orderedMarkdown = markdown.replace(
+    /^(# [^\n]+\n\n)(> \*\*Final report\*\*[^]*?)\n\n(> \*\*Central finding:[^]*?)(?=\n\n---)/,
+    "$1$3\n\n$2",
+  );
   let section = 0;
   return (
     <div className="article">
@@ -23,7 +29,7 @@ export function Article({ markdown }: { markdown: string }) {
           ),
         }}
       >
-        {markdown}
+        {orderedMarkdown}
       </ReactMarkdown>
     </div>
   );

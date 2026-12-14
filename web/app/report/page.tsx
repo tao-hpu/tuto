@@ -27,7 +27,6 @@ export default function ReportPage() {
           <nav aria-label="Report sections on mobile">{links}</nav>
         </details>
         <div className="article-shell">
-          <p className="article-meta">Final report · 2026-07-21</p>
           <Article markdown={md} />
         </div>
       </div>
